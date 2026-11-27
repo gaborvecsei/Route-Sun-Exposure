@@ -3,498 +3,489 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sun Exposure Route Planner</title>
-    <meta name="description" content="Free sun exposure route planner that calculates which side of your car gets sunlight during road trips. Plan seating arrangements, avoid hot spots, and optimize your driving comfort with real-time sun tracking and route analysis.">
+    <title>SunRoute: Which Side of the Car Will the Sun Be On?</title>
+    <meta name="description" content="Enter your route and departure time. SunRoute shows which side of your car, bus or train gets the sun, so you can pick the shady seat. Free, no sign-up.">
     <meta name="author" content="Gabor Vecsei">
-    <meta name="robots" content="index, follow">
-    <meta name="keywords" content="sun exposure, route planner, road trip, car navigation, sun position, travel planning, driving routes, sun tracking, UV exposure, journey planner">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <link rel="canonical" href="https://sun.gaborvecsei.com/">
-    
-    <!-- Enhanced Social Meta -->
+    <meta name="theme-color" content="#1a3650">
+
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Sun Exposure Route Planner">
-    <meta property="og:description" content="A fun side project to see which side of your car gets sun exposure during road trips.">
+    <meta property="og:site_name" content="SunRoute">
+    <meta property="og:title" content="SunRoute: Which side of the car will the sun be on?">
+    <meta property="og:description" content="Plan the shady seat for your next road trip. SunRoute follows the sun along your route.">
     <meta property="og:url" content="https://sun.gaborvecsei.com/">
-    <meta property="og:site_name" content="Sun Exposure Route Planner">
-    <meta property="twitter:card" content="summary">
-    <meta property="twitter:title" content="Sun Exposure Route Planner">
-    <meta property="twitter:description" content="A fun side project to see which side of your car gets sun exposure during road trips.")
-    
-    <!-- App Icons -->
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
-    <meta name="theme-color" content="#1976d2">
-    
-    <!-- External Resources with Performance Optimization -->
+    <meta property="og:image" content="https://sun.gaborvecsei.com/art/og-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="SunRoute: sun-aware routes for smarter road trips">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="SunRoute: Which side of the car will the sun be on?">
+    <meta name="twitter:description" content="Plan the shady seat for your next road trip. SunRoute follows the sun along your route.">
+    <meta name="twitter:image" content="https://sun.gaborvecsei.com/art/og-1200x630.jpg">
+
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://unpkg.com" crossorigin>
+    <link rel="preconnect" href="https://tile.openstreetmap.org">
     <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org">
-    <link rel="dns-prefetch" href="https://tile.openstreetmap.org">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: { 
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'] 
-                    },
-                    colors: {
-                        'accent': '#f59e0b',
-                        'accent-dark': '#d97706'
-                    },
-                    animation: {
-                        'fade-in': 'fadeIn 0.6s ease-out',
-                        'slide-up': 'slideUp 0.4s ease-out'
-                    },
-                    keyframes: {
-                        fadeIn: {
-                            '0%': { opacity: '0' },
-                            '100%': { opacity: '1' }
-                        },
-                        slideUp: {
-                            '0%': { transform: 'translateY(10px)', opacity: '0' },
-                            '100%': { transform: 'translateY(0)', opacity: '1' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <style>
-        /* Minimal custom CSS for patterns - Tailwind doesn't support these */
-        .compass-circle { 
-            background: linear-gradient(45deg, #f8f9fa 25%, #fff 25%, #fff 50%, #f8f9fa 50%, #f8f9fa 75%, #fff 75%, #fff); 
-            background-size: 20px 20px; 
-        }
-        .sun-glow { 
-            background: radial-gradient(circle, #FFD700 0%, #FFA500 100%); 
-            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6); 
-        }
-        /* Consolidated sidebar styles */
-        .sidebar-panel {
-            @apply bg-white rounded-lg p-5 overflow-y-auto border border-gray-200 w-full md:w-auto mb-4 md:mb-0 flex-shrink-0;
-        }
-    </style>
-    
-    <!-- Enhanced Structured Data -->
+    <link rel="dns-prefetch" href="https://router.project-osrm.org">
+    <link rel="preload" href="art/hero.webp" as="image" type="image/webp" media="(min-width: 561px)">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="stylesheet" href="styles.css?v=7">
+
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Sun Exposure Route Planner",
-      "description": "A fun pet project to visualize sun exposure on different sides of your car during road trips.",
-      "url": "https://sun.gaborvecsei.com/",
-      "applicationCategory": "EntertainmentApplication",
-      "operatingSystem": "Web Browser",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Gabor Vecsei",
-        "url": "https://gaborvecsei.com"
-      },
-      "featureList": [
-        "Sun position tracking",
-        "Route analysis", 
-        "Car-side sun exposure estimation",
-        "Interactive test mode",
-        "Real-time route visualization"
-      ],
-      "screenshot": "https://sun.gaborvecsei.com/art/index.jpeg"
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "@id": "https://sun.gaborvecsei.com/#app",
+          "name": "SunRoute",
+          "alternateName": "SunRoute: Sun-aware routes for smarter road trips",
+          "description": "Enter your route and departure time. SunRoute shows which side of your car, bus or train gets the sun, so you can pick the shady seat.",
+          "url": "https://sun.gaborvecsei.com/",
+          "applicationCategory": "TravelApplication",
+          "operatingSystem": "Any (web browser)",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "author": { "@type": "Person", "name": "Gabor Vecsei", "url": "https://gaborvecsei.com" },
+          "image": "https://sun.gaborvecsei.com/art/og-1200x630.jpg",
+          "screenshot": "https://sun.gaborvecsei.com/art/screenshot.jpg",
+          "featureList": [
+            "Which side of the car gets the sun on your route",
+            "Departure time in your local time zone",
+            "Detects when the sun switches sides mid-trip",
+            "Sun timeline and map of checkpoints along the route",
+            "Shareable trip links"
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://sun.gaborvecsei.com/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which side of the car will the sun be on?",
+              "acceptedAnswer": { "@type": "Answer", "text": "It depends on which way you drive and the time of day. In the northern hemisphere the sun is in the southern half of the sky for most of the day, so driving east it is usually on your right and driving west on your left. It rises in the east and sets in the west, so early and late in the day it can be ahead of or behind you instead. SunRoute works this out for every part of your actual route, at the time you will be driving it." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which side of the bus should I sit on to avoid the sun?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Enter where the bus leaves from, where it goes and when it departs. The verdict tells you which side stays shadier. Bus routes can differ a little from the driving route SunRoute uses, but the overall direction is usually the same, so the answer holds." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does SunRoute work for train journeys?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Roughly. SunRoute follows roads, not railway lines, so it works best when the train runs close to the main road between two cities. For a long trip in one general direction the result will be close." }
+            },
+            {
+              "@type": "Question",
+              "name": "How accurate is SunRoute?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The position of the sun is calculated precisely with the SunCalc library. The rest is a simplified model: it assumes clear skies, flat terrain and no buildings or trees, and it uses the routing service's estimated speed for each stretch of road. Use it to pick a seat, not as a physics simulation." }
+            },
+            {
+              "@type": "Question",
+              "name": "What time should I enter: local time or UTC?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Enter your departure time in local time. SunRoute uses your device's time zone by default. If you are leaving from somewhere in a different time zone, pick it from the list under the time field." }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does the best side change during the trip?",
+              "acceptedAnswer": { "@type": "Answer", "text": "The sun moves across the sky while your road changes direction. Heading south in the morning, the sun starts on your left (east), moves ahead of you around midday and ends up on your right in the afternoon. When that happens, SunRoute tells you roughly when to swap seats." }
+            },
+            {
+              "@type": "Question",
+              "name": "Is SunRoute free? Do you store my trips?",
+              "acceptedAnswer": { "@type": "Answer", "text": "SunRoute is free and needs no sign-up. Your start and destination are sent to OpenStreetMap's geocoding and routing services to find the route, and SunRoute does not store your trips. The trip lives only in the page link, so you can share it. The site uses Google Analytics for anonymous usage statistics." }
+            }
+          ]
+        }
+      ]
     }
     </script>
-    
-    <!-- Google tag (gtag.js) -->
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-32K7GL7RDQ"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
-        gtag('config', 'G-32K7GL7RDQ', {
-            page_title: 'Route Sun Exposure Visualizer',
-            custom_map: {custom_parameter_1: 'route_analysis'}
-        });
-        
-        // Error tracking
+        gtag('config', 'G-32K7GL7RDQ');
+
         window.addEventListener('error', function(e) {
-            gtag('event', 'exception', {
-                description: e.message,
-                fatal: false,
-                file: e.filename,
-                line: e.lineno
-            });
+            gtag('event', 'exception', { description: e.message, fatal: false, file: e.filename, line: e.lineno });
         });
-        
-        // Track unhandled promise rejections
         window.addEventListener('unhandledrejection', function(e) {
-            gtag('event', 'exception', {
-                description: 'Unhandled Promise Rejection: ' + e.reason,
-                fatal: false
-            });
+            gtag('event', 'exception', { description: 'Unhandled Promise Rejection: ' + e.reason, fatal: false });
         });
     </script>
 </head>
-<body class="font-sans min-h-screen bg-white text-gray-900 leading-relaxed overflow-x-hidden antialiased">
-    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 bg-gray-900 text-white px-4 py-2 rounded-md z-[1000] font-medium">Skip to main content</a>
-    <div class="max-w-full m-0 p-0 min-h-screen flex flex-col">
-        <header class="relative bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50 px-6 py-10 text-center border-b border-amber-100 overflow-hidden" role="banner">
-            <!-- Decorative background elements -->
-            <div class="absolute top-4 left-8 text-6xl opacity-20 animate-pulse">☀️</div>
-            <div class="absolute bottom-4 right-8 text-5xl opacity-20 transform rotate-12">🚗</div>
-            
-            <div class="relative z-10">
-                <div class="flex items-center justify-center gap-3 mb-3">
-                    <h1 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">
-                        Sun Exposure Route Planner
-                    </h1>
+<body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+            <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+            <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20V4"/><path d="m3 8 4-4 4 4"/><path d="M17 4v16"/><path d="m21 16-4 4-4-4"/></symbol>
+            <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+            <symbol id="i-seat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17V9a5 5 0 0 1 10 0v8"/><path d="M4 17h16v3H4z"/><path d="M4 11v6M20 11v6"/></symbol>
+            <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
+            <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+            <symbol id="i-return" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+            <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+            <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+            <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="2"/><circle cx="16.5" cy="16.5" r="2"/></symbol>
+            <symbol id="i-bus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M8 21v-3M16 21v-3"/><path d="M8 14.5h.01M16 14.5h.01"/></symbol>
+            <symbol id="i-train" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 10h14M12 3v7M9 21l-2-4M15 21l2-4"/></symbol>
+        </defs>
+    </svg>
+
+    <a href="#planner" class="skip-link">Skip to the trip planner</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="brand" href="/" aria-label="SunRoute home">
+                <img src="art/logo-96.png" alt="" width="36" height="36">
+                <span>SunRoute</span>
+            </a>
+            <nav class="site-nav" aria-label="Main">
+                <a href="#how-it-works">How it works</a>
+                <a href="#playground">Playground</a>
+                <a href="#faq">FAQ</a>
+                <a href="#planner" class="btn btn--dark btn--small">Plan a trip</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero__copy">
+                    <p class="eyebrow"><svg width="16" height="16"><use href="#i-sun"/></svg> Free sun planner for road trips</p>
+                    <h1 id="hero-title">Which side of the car will the <em>sun</em> be on?</h1>
+                    <p class="hero__sub">Enter your route and when you're leaving. SunRoute follows the sun along the way and tells you which seat stays in the shade.</p>
+                    <div class="hero__actions">
+                        <a href="#planner" class="btn btn--primary">Plan my trip</a>
+                        <button type="button" class="btn btn--ghost" data-example>See an example</button>
+                    </div>
+                    <ul class="hero__trust">
+                        <li><svg><use href="#i-check"/></svg> Free, no sign-up</li>
+                        <li><svg><use href="#i-check"/></svg> Cars, buses &amp; trains</li>
+                        <li><svg><use href="#i-check"/></svg> Works worldwide</li>
+                    </ul>
                 </div>
-                <p class="text-gray-700 text-base md:text-lg max-w-2xl mx-auto font-medium mb-2">
-                    Who's getting cooked on your next road trip? 🔥
-                </p>
-                <p class="text-gray-600 text-sm md:text-base max-w-xl mx-auto">
-                    Calculate sun exposure for each seat • Pick your side wisely • Stay cool
-                </p>
+                <img class="hero__art" src="art/hero.webp" width="720" height="659" alt="Illustration of an orange car on a winding road with the sun low in the sky">
             </div>
-        </header>
-        
-        <!-- Mode Toggle -->
-        <div class="px-6 py-3 bg-gray-50 border-b border-gray-100">
-            <div class="flex justify-center gap-1 p-1 bg-white rounded-lg max-w-sm mx-auto shadow-sm">
-                <button id="route-mode-btn" class="flex-1 px-4 py-2 text-sm font-medium bg-gray-900 text-white rounded-md transition-all">Route Planner</button>
-                <button id="test-mode-btn" class="flex-1 px-4 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 rounded-md transition-all">Test Mode</button>
+        </section>
+
+        <section class="planner" id="planner" aria-label="Trip planner">
+            <div class="container planner__grid">
+                <div class="planner__side">
+                    <div class="card card--trip">
+                        <div class="card__head">
+                            <h2 class="card__title">Plan your trip</h2>
+                        </div>
+                        <form class="trip-form" id="trip-form" novalidate>
+                            <fieldset>
+                                <legend>Route</legend>
+                                <div class="places">
+                                    <div class="field">
+                                        <label class="sr-only" for="route-from">From</label>
+                                        <div class="input-wrap">
+                                            <svg aria-hidden="true"><use href="#i-pin"/></svg>
+                                            <input class="input" type="text" id="route-from" name="from" placeholder="From, e.g. Budapest" autocomplete="off" aria-describedby="route-from-error" required>
+                                        </div>
+                                        <p class="field-error" id="route-from-error" hidden></p>
+                                    </div>
+                                    <div class="field">
+                                        <label class="sr-only" for="route-to">To</label>
+                                        <div class="input-wrap">
+                                            <svg aria-hidden="true"><use href="#i-flag"/></svg>
+                                            <input class="input" type="text" id="route-to" name="to" placeholder="To, e.g. Rome" autocomplete="off" aria-describedby="route-to-error" required>
+                                        </div>
+                                        <p class="field-error" id="route-to-error" hidden></p>
+                                    </div>
+                                    <button type="button" class="swap-btn" id="swap-btn" aria-label="Swap start and destination">
+                                        <svg aria-hidden="true"><use href="#i-swap"/></svg>
+                                    </button>
+                                </div>
+                            </fieldset>
+                            <fieldset>
+                                <legend>Leaving</legend>
+                                <div class="row-2">
+                                    <div class="field">
+                                        <label class="field__label" for="trip-date">Date</label>
+                                        <input class="input" type="date" id="trip-date" name="date" required>
+                                    </div>
+                                    <div class="field">
+                                        <label class="field__label" for="trip-time">Time</label>
+                                        <input class="input" type="time" id="trip-time" name="time" required>
+                                    </div>
+                                </div>
+                                <div class="field tz-field">
+                                    <label class="field__label" for="trip-tz">Time zone of your departure time</label>
+                                    <select class="input" id="trip-tz" name="tz"></select>
+                                </div>
+                            </fieldset>
+                            <button type="submit" class="btn btn--primary btn--block trip-form__submit" id="visualize-btn">
+                                <svg aria-hidden="true"><use href="#i-sun"/></svg>
+                                <span>Find the shady side</span>
+                            </button>
+                            <p class="trip-form__example">or <button type="button" class="link-btn" data-example>try Budapest → Rome at 7:00</button></p>
+                        </form>
+                    </div>
+
+                    <div class="results" id="results">
+                        <div class="placeholder-card" id="results-placeholder">
+                            <svg aria-hidden="true"><use href="#i-sun"/></svg>
+                            <p><strong>Your verdict will appear here</strong>Which side to sit on, whether the sun switches sides, and when.</p>
+                        </div>
+
+                        <article class="card verdict reveal" id="verdict" hidden>
+                            <h2 class="eyebrow">Your verdict</h2>
+                            <p class="verdict__title" id="verdict-title"></p>
+                            <p class="verdict__text" id="verdict-text"></p>
+                            <p class="verdict__note" id="verdict-note" hidden></p>
+                            <div class="car-diagram" role="group" aria-label="Share of sunlight on each side of the car">
+                                <div class="chip-side" data-side="front"><span>Front</span><strong>–</strong></div>
+                                <div class="chip-side" data-side="left"><span>Left</span><strong>–</strong></div>
+                                <svg class="car-diagram__car" viewBox="0 0 100 180" aria-hidden="true">
+                                    <rect class="panel" data-side="front" x="22" y="0" width="56" height="9" rx="4.5"/>
+                                    <rect class="panel" data-side="back" x="22" y="171" width="56" height="9" rx="4.5"/>
+                                    <rect class="panel" data-side="left" x="0" y="38" width="9" height="104" rx="4.5"/>
+                                    <rect class="panel" data-side="right" x="91" y="38" width="9" height="104" rx="4.5"/>
+                                    <rect x="15" y="13" width="70" height="154" rx="27" fill="#fff" stroke="#1a3650" stroke-width="2.5"/>
+                                    <path d="M26 60q24-13 48 0l-4 17q-20-7-40 0z" fill="#e3f3f3" stroke="#1a3650" stroke-width="2" stroke-linejoin="round"/>
+                                    <path d="M30 133q20 6 40 0l3 15q-23 8-46 0z" fill="#e3f3f3" stroke="#1a3650" stroke-width="2" stroke-linejoin="round"/>
+                                    <rect x="30" y="82" width="40" height="46" rx="8" fill="none" stroke="#1a3650" stroke-width="1.5" opacity=".35"/>
+                                    <circle cx="30" cy="22" r="3.5" fill="#ffc44a"/>
+                                    <circle cx="70" cy="22" r="3.5" fill="#ffc44a"/>
+                                </svg>
+                                <div class="chip-side" data-side="right"><span>Right</span><strong>–</strong></div>
+                                <div class="chip-side" data-side="back"><span>Back</span><strong>–</strong></div>
+                                <p class="car-diagram__caption">Share of direct sunlight landing on each side over the whole trip</p>
+                            </div>
+                            <div class="verdict__actions">
+                                <button type="button" class="btn btn--ghost btn--small" id="copy-link-btn"><svg aria-hidden="true"><use href="#i-link"/></svg>Copy link</button>
+                                <button type="button" class="btn btn--ghost btn--small" id="return-trip-btn"><svg aria-hidden="true"><use href="#i-return"/></svg>Return trip</button>
+                            </div>
+                        </article>
+
+
+                        <dl class="stats reveal" id="stats" hidden></dl>
+
+                        <details class="card checkpoints reveal" id="checkpoints" hidden>
+                            <summary>Show every checkpoint <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                            <div class="table-wrap">
+                                <table>
+                                    <thead>
+                                        <tr><th scope="col">#</th><th scope="col">Time</th><th scope="col">Distance</th><th scope="col">Sun</th><th scope="col">Sunny side</th></tr>
+                                    </thead>
+                                    <tbody id="checkpoint-rows"></tbody>
+                                </table>
+                            </div>
+                        </details>
+                    </div>
+                </div>
+
+                <div class="planner__main">
+                    <div class="planner__map">
+                        <section class="map-card" aria-label="Route map">
+                            <div id="map"></div>
+                            <div class="map-overlay" id="map-overlay"><p>Your route, checkpoints and the direction of the sun will show up here.</p></div>
+                            <ul class="map-legend" id="map-legend" hidden>
+                                <li><span class="dot" style="background:#f98836"></span>Sun to the side</li>
+                                <li><span class="dot" style="background:#ffd77a"></span>Ahead or behind</li>
+                                <li><span class="dot sun-dot" style="width:10px;height:10px"></span>Sun direction</li>
+                            </ul>
+                            <div class="status" id="status" role="status" aria-live="polite"></div>
+                            <button type="button" class="map-unlock" id="map-unlock" hidden>Tap to move the map</button>
+                        </section>
+                    </div>
+                    <section class="card reveal" id="timeline-card" hidden aria-labelledby="timeline-title">
+                        <div class="card__head">
+                            <h2 class="card__title" id="timeline-title">Sun along the way</h2>
+                        </div>
+                        <div class="timeline">
+                            <div class="timeline__rows" aria-hidden="true"><span>Left</span><span>Right</span></div>
+                            <ol class="timeline__bar" id="timeline-bar" aria-label="Checkpoints, use arrow keys to move"></ol>
+                        </div>
+                        <div class="timeline__ends"><span id="timeline-start"></span><span id="timeline-end"></span></div>
+                        <p class="timeline__readout" id="timeline-readout" aria-live="polite">Hover or tap a checkpoint to see where the sun is. Orange marks the side the sun is on.</p>
+                        <ul class="legend">
+                            <li><span class="swatch swatch--sun"></span>Sun on this side</li>
+                            <li><span class="swatch swatch--axis"></span>Ahead or behind</li>
+                            <li><span class="swatch swatch--night"></span>Dark</li>
+                        </ul>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--white" id="how-it-works" aria-labelledby="how-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">How it works</p>
+                    <h2 id="how-title">From route to seat in three steps</h2>
+                    <p>No guessing from a compass. SunRoute checks where the sun will be at each point of your drive, at the moment you get there.</p>
+                </div>
+                <ol class="steps">
+                    <li class="step">
+                        <div class="step__icon"><svg aria-hidden="true"><use href="#i-route"/></svg></div>
+                        <h3>Enter your trip</h3>
+                        <p>Start, destination and when you're leaving. The driving route comes from OpenStreetMap.</p>
+                    </li>
+                    <li class="step">
+                        <div class="step__icon"><svg aria-hidden="true"><use href="#i-sun"/></svg></div>
+                        <h3>We follow the sun</h3>
+                        <p>At checkpoints along the route, SunRoute works out where the sun is and which way the car is facing.</p>
+                    </li>
+                    <li class="step">
+                        <div class="step__icon"><svg aria-hidden="true"><use href="#i-seat"/></svg></div>
+                        <h3>Pick your seat</h3>
+                        <p>You get a plain answer: which side catches more sun, and when to swap if it changes during the trip.</p>
+                    </li>
+                </ol>
+                <details class="math">
+                    <summary>The math and its limits <svg aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+                    <div class="math__body">
+                        <p>For each checkpoint SunRoute takes the sun's azimuth <code>A</code> (from SunCalc) and the car's heading <code>B</code> (from the road direction), and gets the sun's angle relative to the car: <code>θ = (A − B + 360°) mod 360°</code>.</p>
+                        <p>Each side faces a fixed angle: front 0°, right 90°, back 180°, left 270°. With <code>α</code> the angle between the sun and a side and <code>h</code> the sun's height above the horizon, the direct sunlight on that side is <code>DNI(h) · cos(h) · cos(α)</code>, and 0 when the sun is more than 90° away.</p>
+                        <p><code>DNI(h)</code> is the clear-sky strength of the sun's beam, which drops sharply near the horizon (Kasten–Young air mass, Meinel attenuation). <code>cos(h)</code> accounts for high sun mostly hitting the roof instead of the windows. Side windows get the most sunlight when the sun is about 30° high.</p>
+                        <p>Checkpoints are evenly spaced in time, and the car's position at each one uses the routing service's travel time for every stretch of road, so slow towns and fast motorways are timed correctly. Adding up each side over all checkpoints gives the share of sunlight per side.</p>
+                        <ul>
+                            <li>Assumes clear skies, flat terrain, and no buildings, trees or tunnels.</li>
+                            <li>Uses estimated travel times, without traffic or stops.</li>
+                            <li>Measures direct sunlight on each side, not heat or UV.</li>
+                        </ul>
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <section class="section" id="playground" aria-labelledby="playground-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">Playground</p>
+                    <h2 id="playground-title">See how the sun angle works</h2>
+                    <p>Turn the car, move the sun and change how high it is to see how much direct sunlight lands on each side.</p>
+                </div>
+                <div class="card playground">
+                    <div id="playground-compass" class="playground__compass"></div>
+                    <div class="playground__controls">
+                        <div class="range-field">
+                            <label for="car-bearing-slider">Car heading <output id="car-bearing-value" for="car-bearing-slider">0° N</output></label>
+                            <input type="range" id="car-bearing-slider" min="0" max="355" value="0" step="5">
+                        </div>
+                        <div class="range-field">
+                            <label for="sun-azimuth-slider">Sun direction <output id="sun-azimuth-value" for="sun-azimuth-slider">90° E</output></label>
+                            <input type="range" id="sun-azimuth-slider" min="0" max="355" value="90" step="5">
+                        </div>
+                        <div class="range-field">
+                            <label for="sun-elevation-slider">Sun height <output id="sun-elevation-value" for="sun-elevation-slider">30°</output></label>
+                            <input type="range" id="sun-elevation-slider" min="1" max="90" value="30" step="1">
+                        </div>
+                        <div class="presets" id="playground-presets" role="group" aria-label="Presets"></div>
+                        <div class="bars" id="playground-bars"></div>
+                        <p class="playground__beam" id="playground-beam"></p>
+                        <p class="playground__verdict" id="playground-verdict" aria-live="polite"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section--white" id="use-cases" aria-labelledby="uses-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">Not just for road trips</p>
+                    <h2 id="uses-title">Find the shady seat on any trip</h2>
+                </div>
+                <div class="uses">
+                    <article class="use">
+                        <svg aria-hidden="true"><use href="#i-car"/></svg>
+                        <h3>Car</h3>
+                        <p>Put the kids, the dog or the passenger who burns easily on the shady side, and know when to swap.</p>
+                    </article>
+                    <article class="use">
+                        <svg aria-hidden="true"><use href="#i-bus"/></svg>
+                        <h3>Bus and coach</h3>
+                        <p>Long-distance bus with thin curtains? Check before boarding which side of the bus to sit on.</p>
+                    </article>
+                    <article class="use">
+                        <svg aria-hidden="true"><use href="#i-train"/></svg>
+                        <h3>Train</h3>
+                        <p>For lines that roughly follow the main road, the answer is a good guide for picking a window seat.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="faq" aria-labelledby="faq-title">
+            <div class="container">
+                <div class="section__head">
+                    <p class="eyebrow">FAQ</p>
+                    <h2 id="faq-title">Frequently asked questions</h2>
+                </div>
+                <div class="faq">
+                    <details>
+                        <summary><h3>Which side of the car will the sun be on?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>It depends on which way you drive and the time of day. In the northern hemisphere the sun is in the southern half of the sky for most of the day, so driving east it is usually on your right and driving west on your left. It rises in the east and sets in the west, so early and late in the day it can be ahead of or behind you instead. SunRoute works this out for every part of your actual route, at the time you will be driving it.</p>
+                    </details>
+                    <details>
+                        <summary><h3>Which side of the bus should I sit on to avoid the sun?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>Enter where the bus leaves from, where it goes and when it departs. The verdict tells you which side stays shadier. Bus routes can differ a little from the driving route SunRoute uses, but the overall direction is usually the same, so the answer holds.</p>
+                    </details>
+                    <details>
+                        <summary><h3>Does SunRoute work for train journeys?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>Roughly. SunRoute follows roads, not railway lines, so it works best when the train runs close to the main road between two cities. For a long trip in one general direction the result will be close.</p>
+                    </details>
+                    <details>
+                        <summary><h3>How accurate is SunRoute?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>The position of the sun is calculated precisely with the SunCalc library. The rest is a simplified model: it assumes clear skies, flat terrain and no buildings or trees, and it uses the routing service's estimated speed for each stretch of road. Use it to pick a seat, not as a physics simulation.</p>
+                    </details>
+                    <details>
+                        <summary><h3>What time should I enter: local time or UTC?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>Enter your departure time in local time. SunRoute uses your device's time zone by default. If you are leaving from somewhere in a different time zone, pick it from the list under the time field.</p>
+                    </details>
+                    <details>
+                        <summary><h3>Why does the best side change during the trip?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>The sun moves across the sky while your road changes direction. Heading south in the morning, the sun starts on your left (east), moves ahead of you around midday and ends up on your right in the afternoon. When that happens, SunRoute tells you roughly when to swap seats.</p>
+                    </details>
+                    <details>
+                        <summary><h3>Is SunRoute free? Do you store my trips?</h3><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+                        <p>SunRoute is free and needs no sign-up. Your start and destination are sent to OpenStreetMap's geocoding and routing services to find the route, and SunRoute does not store your trips. The trip lives only in the page link, so you can share it. The site uses Google Analytics for anonymous usage statistics.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div>
+                <a class="brand" href="/">
+                    <img src="art/logo-96.png" alt="" width="36" height="36" loading="lazy">
+                    <span>SunRoute</span>
+                </a>
+                <p>Sun-aware routes for smarter road trips. Made by <a href="https://gaborvecsei.com">Gabor Vecsei</a>.</p>
+            </div>
+            <div class="footer-meta">
+                <a href="https://www.producthunt.com/products/sunroute?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_source=badge-sunroute" target="_blank" rel="noopener">
+                    <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1008954&amp;theme=light&amp;t=1756104978727" alt="SunRoute on Product Hunt" width="250" height="54" loading="lazy">
+                </a>
+                <span>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors</span>
+                <span>© 2025–2026 SunRoute</span>
             </div>
         </div>
-        
-        <main id="main-content" class="flex-1 flex flex-col md:grid md:grid-cols-[380px_1fr] lg:grid-cols-[380px_1fr_380px] gap-4 md:h-[600px] px-4 py-6" role="main">
-            <!-- Route Mode Sidebar -->
-            <section id="route-sidebar" class="sidebar-panel" aria-label="Route and sun tracking controls">
-                <div class="mb-6">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Route</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <label for="route-from" class="block text-sm font-medium mb-1.5 text-gray-700">From</label>
-                            <input type="text" id="route-from" class="w-full h-10 px-3 py-2 text-sm border border-gray-300 rounded-md bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors" placeholder="Starting location" aria-describedby="route-from-help">
-                            <div id="route-from-help" class="sr-only">Enter your starting location</div>
-                        </div>
-                        <div>
-                            <label for="route-to" class="block text-sm font-medium mb-1.5 text-gray-700">To</label>
-                            <input type="text" id="route-to" class="w-full h-10 px-3 py-2 text-sm border border-gray-300 rounded-md bg-white placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors" placeholder="Destination" aria-describedby="route-to-help">
-                            <div id="route-to-help" class="sr-only">Enter your destination</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Settings</h3>
-                    <div class="space-y-4 mb-4">
-                        <div>
-                            <label for="trip-date" class="block text-sm font-medium mb-1.5 text-gray-700">Date</label>
-                            <input type="date" id="trip-date" class="w-full h-10 px-3 py-2 text-sm border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors">
-                        </div>
-                        <div>
-                            <label for="trip-time" class="block text-sm font-medium mb-1.5 text-gray-700">Time (UTC)</label>
-                            <input type="time" id="trip-time" class="w-full h-10 px-3 py-2 text-sm border border-gray-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors">
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between p-3 bg-gray-50 rounded-md">
-                        <label for="analysis-points" class="text-sm font-medium text-gray-700">Analysis Points</label>
-                        <input type="number" id="analysis-points" value="12" min="6" max="20" step="1" class="w-16 text-center rounded-md border border-gray-300 bg-white px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-colors">
-                    </div>
-                </div>
-                
-                <button id="visualize-btn" class="w-full h-10 px-4 py-2 bg-amber-500 text-white hover:bg-amber-600 rounded-md text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed" type="button" aria-describedby="analyze-help">
-                    Analyze Route
-                </button>
-                <div id="analyze-help" class="sr-only">Calculate sun exposure for your planned route</div>
-            </section>
-            
-            <!-- Map section -->
-            <section class="bg-white rounded-lg relative overflow-hidden border border-gray-200 w-full h-[400px] md:h-auto mb-4 md:mb-0 flex-shrink-0" aria-label="Interactive map">
-                <div id="map" class="h-full w-full" role="img" aria-label="Interactive route map"></div>
-                <div id="status" class="absolute bottom-3 left-3 right-3 p-3 text-center rounded-md text-sm bg-white/95 backdrop-blur-sm border border-gray-200 shadow-sm z-[1000] opacity-0 transition-opacity duration-300 [&:not(:empty)]:opacity-100" role="status" aria-live="polite"></div>
-            </section>
-            
-            <!-- Test Mode Sidebar -->
-            <section id="test-sidebar" class="hidden sidebar-panel" aria-label="Interactive test controls">
-                <div class="mb-6">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Interactive Test</h3>
-                    <div class="space-y-4">
-                        <div>
-                            <label for="car-bearing-slider" class="block text-sm font-medium mb-2 text-gray-700">Car Direction: <span id="car-bearing-value" class="text-amber-600 font-semibold">0°</span> (<span id="car-bearing-compass">N</span>)</label>
-                            <input type="range" id="car-bearing-slider" min="0" max="360" value="0" step="5" class="w-full accent-amber-500" aria-describedby="car-bearing-help">
-                            <div id="car-bearing-help" class="sr-only">Adjust the direction your car is facing from 0 to 360 degrees</div>
-                        </div>
-                        <div>
-                            <label for="sun-azimuth-slider" class="block text-sm font-medium mb-2 text-gray-700">Sun Position: <span id="sun-azimuth-value" class="text-amber-600 font-semibold">0°</span> (<span id="sun-azimuth-compass">N</span>)</label>
-                            <input type="range" id="sun-azimuth-slider" min="0" max="360" value="0" step="5" class="w-full accent-amber-500" aria-describedby="sun-azimuth-help">
-                            <div id="sun-azimuth-help" class="sr-only">Adjust the sun's position from 0 to 360 degrees</div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mb-6">
-                    <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-4">Quick Tests</h3>
-                    <div class="grid grid-cols-2 gap-2" id="test-case-buttons"></div>
-                </div>
-            </section>
-            
-            <!-- Results panel -->
-            <aside id="results-panel" class="sidebar-panel md:col-span-2 lg:col-span-1 min-h-[300px]" aria-label="Sun exposure analysis results">
-                <!-- Placeholder when no results -->
-                <div id="results-placeholder" class="flex items-center justify-center h-full p-6">
-                    <div class="text-center">
-                        <svg class="w-16 h-16 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-                        </svg>
-                        <h3 class="text-lg font-semibold mb-2 text-gray-900">No Results Yet</h3>
-                        <p class="text-gray-500 text-sm mb-4">Enter route details and click "Analyze Route" to see sun exposure data</p>
-                    </div>
-                </div>
-                
-                <!-- Results container -->
-                <div id="car-summary" class="block hidden">
-                    <h3 class="text-center mb-4 text-base font-semibold">☀️ Sun Exposure Summary</h3>
-                    <div class="flex justify-center items-center px-4 py-6">
-                        <div class="relative">
-                            <!-- Compact car SVG -->
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 240" width="120" class="mx-auto text-muted-foreground" aria-label="Top-down car diagram">
-                                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                                    <rect x="20" y="5" width="80" height="230" rx="28"/>
-                                    <path d="M30 90 C60 68 60 68 90 90 M30 125 C60 138 60 138 90 125 M30 170 C60 188 60 188 90 170"/>
-                                    <path d="M20 95 L10 105 M100 95 L110 105 M50 200 H70"/>
-                                    <line x1="10" y1="50" x2="10" y2="90"/><line x1="110" y1="50" x2="110" y2="90"/>
-                                    <line x1="10" y1="150" x2="10" y2="190"/><line x1="110" y1="150" x2="110" y2="190"/>
-                                    <circle cx="35" cy="12" r="4"/><circle cx="85" cy="12" r="4"/>
-                                </g>
-                            </svg>
-                            
-                            <!-- Sun exposure labels -->
-                            <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-center">
-                                <div class="bg-background border rounded-lg px-2 py-1 shadow-sm">
-                                    <div class="text-xs font-medium text-muted-foreground uppercase">Front</div>
-                                    <div class="text-sm font-semibold" id="front-percentage">0%</div>
-                                </div>
-                            </div>
-                            <div class="absolute top-1/2 -left-12 -translate-y-1/2 text-center">
-                                <div class="bg-background border rounded-lg px-2 py-1 shadow-sm">
-                                    <div class="text-xs font-medium text-muted-foreground uppercase">Left</div>
-                                    <div class="text-sm font-semibold" id="left-percentage">0%</div>
-                                </div>
-                            </div>
-                            <div class="absolute top-1/2 -right-12 -translate-y-1/2 text-center">
-                                <div class="bg-background border rounded-lg px-2 py-1 shadow-sm">
-                                    <div class="text-xs font-medium text-muted-foreground uppercase">Right</div>
-                                    <div class="text-sm font-semibold" id="right-percentage">0%</div>
-                                </div>
-                            </div>
-                            <div class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-center">
-                                <div class="bg-background border rounded-lg px-2 py-1 shadow-sm">
-                                    <div class="text-xs font-medium text-muted-foreground uppercase">Back</div>
-                                    <div class="text-sm font-semibold" id="back-percentage">0%</div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <!-- Test Mode Results -->
-                <div id="test-results" class="hidden">
-                    <h3 class="text-center mb-4 text-base font-semibold">🧪 Test Results</h3>
-                    <div id="test-visualization-container"></div>
-                </div>
-            </aside>
-        </main>
+    </footer>
 
-
-        
-        <!-- Route Data Section -->
-        <section class="py-12 px-6 bg-gray-50">
-            <div class="max-w-6xl mx-auto">
-                <h2 class="text-xl font-semibold mb-6 text-gray-900">Route Data</h2>
-                <div class="p-6 bg-white rounded-lg border border-gray-200" id="api-data-section">
-                    <div id="route-data-content">
-                        <p class="text-gray-500 text-center text-sm">Calculate a route to see analysis data</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Information Section -->
-        <section class="py-16 px-6">
-            <div class="max-w-6xl mx-auto">
-                <div class="grid lg:grid-cols-2 gap-12">
-                    <div>
-                        <div class="mb-8">
-                            <h2 class="text-xl font-semibold mb-6 text-gray-900">Why Use This Tool?</h2>
-                            <div class="space-y-4">
-                                <div class="space-y-3">
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                            <span class="text-amber-600 text-sm">🪑</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="font-medium text-gray-900">Choose Your Side</h3>
-                                            <p class="text-gray-600 text-sm mt-1">Pick where to sit and avoid the sunny side</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                            <span class="text-amber-600 text-sm">🔥</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="font-medium text-gray-900">Let Others Cook</h3>
-                                            <p class="text-gray-600 text-sm mt-1">Decide who gets the hot seat on long drives</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                            <span class="text-amber-600 text-sm">📅</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="font-medium text-gray-900">Plan Ahead</h3>
-                                            <p class="text-gray-600 text-sm mt-1">Know what to expect before you hit the road</p>
-                                        </div>
-                                    </div>
-                                    <div class="flex items-start gap-3">
-                                        <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center flex-shrink-0 mt-0.5">
-                                            <span class="text-amber-600 text-sm">🤔</span>
-                                        </div>
-                                        <div>
-                                            <h3 class="font-medium text-gray-900">Pure Curiosity</h3>
-                                            <p class="text-gray-600 text-sm mt-1">Wonder which direction the sun hits during your journey?</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                
-                    <div>
-                        <div class="mb-8">
-                            <h2 class="text-xl font-semibold mb-6 text-gray-900">🔬 How Sun Exposure is Calculated</h2>
-                            <div class="space-y-4">
-                                <p class="text-gray-600">This tool provides a <strong>rough estimation</strong> using simplified calculations:</p>
-                                
-                                <div class="space-y-3">
-                                    <div class="pl-4 border-l-2 border-gray-200">
-                                        <h3 class="font-medium text-gray-900 mb-1">📍 Route & Time Analysis</h3>
-                                        <p class="text-gray-600 text-sm">Uses OpenStreetMap API to get route coordinates and distributes analysis points along the route.</p>
-                                    </div>
-                                    <div class="pl-4 border-l-2 border-gray-200">
-                                        <h3 class="font-medium text-gray-900 mb-1">☀️ Sun Position</h3>
-                                        <p class="text-gray-600 text-sm">Calculates sun position using SunCalc library with UTC times.</p>
-                                    </div>
-                                    <div class="pl-4 border-l-2 border-gray-200">
-                                        <h3 class="font-medium text-gray-900 mb-1">🎯 Exposure Estimation</h3>
-                                        <p class="text-gray-600 text-sm">Compares sun direction with car orientation to estimate side exposure.</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="p-4 bg-amber-50 rounded-lg border border-amber-200 mt-6">
-                                    <p class="text-sm text-amber-800">
-                                        <strong>⚠️ Limitations:</strong> Assumes constant speed, ignores terrain/buildings/trees, perfect weather, direct sunlight only.
-                                    </p>
-                                </div>
-                                
-                                <div class="p-4 bg-blue-50 rounded-lg border border-blue-200 mt-4">
-                                    <div class="flex items-center justify-between">
-                                        <div>
-                                            <p class="text-sm font-medium text-blue-900">✅ Interactive Calculator</p>
-                                            <p class="text-sm text-blue-700 mt-1">Test sun exposure calculation with adjustable positions</p>
-                                        </div>
-                                        <button id="try-test-mode" class="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md hover:bg-blue-700 transition-colors">
-                                            Try →
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- FAQ Section -->
-        <section class="py-16 px-6 bg-gray-50">
-            <div class="max-w-4xl mx-auto">
-                <h2 class="text-xl font-semibold mb-8 text-gray-900">Frequently Asked Questions</h2>
-                
-                <div class="space-y-4">
-                    <details class="group">
-                        <summary class="flex justify-between items-center cursor-pointer p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-                            <h3 class="font-medium text-gray-900">How accurate is the sun exposure calculation?</h3>
-                            <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </summary>
-                        <div class="p-4 pt-0">
-                            <p class="text-gray-600 text-sm">This is a rough estimation for planning purposes. It assumes perfect weather, flat terrain, and constant driving speed. Real-world conditions like buildings, trees, and weather will affect actual sun exposure.</p>
-                        </div>
-                    </details>
-                    
-                    <details class="group">
-                        <summary class="flex justify-between items-center cursor-pointer p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-                            <h3 class="font-medium text-gray-900">What time zone should I use?</h3>
-                            <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </summary>
-                        <div class="p-4 pt-0">
-                            <p class="text-gray-600 text-sm">The tool uses UTC time for all calculations. Convert your local departure time to UTC before entering it.</p>
-                        </div>
-                    </details>
-                    
-                    <details class="group">
-                        <summary class="flex justify-between items-center cursor-pointer p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-                            <h3 class="font-medium text-gray-900">Can I use this for seat planning?</h3>
-                            <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </summary>
-                        <div class="p-4 pt-0">
-                            <p class="text-gray-600 text-sm">Yes, if the tool shows high sun exposure on one side, you can choose to sit on the opposite side for a more comfortable journey.</p>
-                        </div>
-                    </details>
-                    
-                    <details class="group">
-                        <summary class="flex justify-between items-center cursor-pointer p-4 bg-white rounded-lg border border-gray-200 hover:border-gray-300 transition-colors">
-                            <h3 class="font-medium text-gray-900">What's the difference between modes?</h3>
-                            <svg class="w-5 h-5 text-gray-500 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                            </svg>
-                        </summary>
-                        <div class="p-4 pt-0">
-                            <p class="text-gray-600 text-sm">Route Planner analyzes real driving routes. Test Mode lets you manually adjust positions to understand the calculations.</p>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-
-        
-        <footer class="border-t border-gray-200 px-6 py-8 mt-16">
-            <div class="text-center">
-                <div class="mb-4">
-                    <a href="https://www.producthunt.com/products/sunroute?embed=true&utm_source=badge-featured&utm_medium=badge&utm_source=badge-sunroute" target="_blank" class="inline-block">
-                        <img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1008954&theme=light&t=1756104978727" alt="SunRoute - Sun-aware routes for smarter road trips. | Product Hunt" class="w-[250px] h-[54px]" width="250" height="54" />
-                    </a>
-                </div>
-                <div class="text-sm text-gray-600">
-                    <p>&copy; 2025 Sun Exposure Route Planner · 
-                        <a href="https://gaborvecsei.com" class="text-gray-900 underline hover:no-underline">gaborvecsei.com</a>
-                    </p>
-                </div>
-            </div>
-        </footer>
-    </div>
-    
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/suncalc@1.9.0/suncalc.js"></script>
-    <script src="test-mode.js?v=4"></script>
-    <script src="script.js?v=4"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
+    <script src="https://unpkg.com/suncalc@1.9.0/suncalc.js" defer></script>
+    <script src="script.js?v=7" defer></script>
+    <script src="playground.js?v=7" defer></script>
 </body>
 </html>
